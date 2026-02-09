@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YOLOv8 Flask Detector</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 YOLOv8 Object Detection</h1>
+        
+        <form id="uploadForm">
+            <input type="file" id="imageInput" accept="image/*" required>
+            <button type="submit">Upload & Detect</button>
+        </form>
+
+        <p id="status"></p>
+
+        <div class="preview" id="resultContainer" style="display:none;">
+            <div class="box">
+                <h3>Original Image</h3>
+                <img id="originalImg" src="" alt="Original">
+            </div>
+            <div class="box">
+                <h3>YOLO Detection</h3>
+                <img id="resultImg" src="" alt="YOLO Result">
+            </div>
+        </div>
+
+        <h4>Raw Detection Data:</h4>
+        <pre id="jsonResult"></pre>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
